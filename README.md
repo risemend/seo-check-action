@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # ... wait for your preview deploy and get its URL ...
-      - uses: risemend/seo-check-action@v1.0.0
+      - uses: risemend/seo-check-action@v1.0.1
         with:
           api-key: ${{ secrets.RISEMEND_API_KEY }}
           preview-url: https://pr-${{ github.event.number }}.preview.example.com

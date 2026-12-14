@@ -1,8 +1,5 @@
 name: Risemend SEO check
-description: >-
-  Catch SEO regressions before they ship: compares preview pages with production
-  (noindex, canonical, title, structured data, hreflang, status) and fails or warns the
-  check. Uses the Risemend public API (scope `inspect`).
+description: Catch SEO regressions in pull requests by comparing preview pages with production; fails or warns the check.
 author: Risemend
 branding:
   icon: trending-up
