@@ -1,0 +1,56 @@
+name: Risemend SEO check
+description: >-
+  Catch SEO regressions before they ship: compares preview pages with production
+  (noindex, canonical, title, structured data, hreflang, status) and fails or warns the
+  check. Uses the Risemend public API (scope `inspect`).
+author: Risemend
+branding:
+  icon: trending-up
+  color: blue
+inputs:
+  api-key:
+    description: Risemend API key with the `inspect` scope (store it as a secret).
+    required: true
+  preview-url:
+    description: Base URL of the deploy to check, e.g. the preview URL of this pull request.
+    required: false
+  baseline-url:
+    description: Base URL to compare with, usually production (https://www.example.com).
+    required: false
+  paths:
+    description: Paths to check, one per line (joined to preview-url and baseline-url).
+    required: false
+    default: /
+  urls:
+    description: Extra absolute URLs to check without a baseline, one per line.
+    required: false
+  fail-on:
+    description: "Lowest severity that fails the check: critical, high, medium or never."
+    required: false
+    default: critical
+  lang:
+    description: Language of the report (en or tr).
+    required: false
+    default: en
+  comment:
+    description: Post (and keep updating) one comment with the report on the pull request.
+    required: false
+    default: "true"
+  github-token:
+    description: Token used to comment on the pull request (needs pull-requests write).
+    required: false
+    default: ${{ github.token }}
+  api-url:
+    description: Risemend API base URL.
+    required: false
+    default: https://api.risemend.com/api/v1
+outputs:
+  verdict:
+    description: pass, warn or fail.
+  failed:
+    description: Number of pages that failed.
+  warned:
+    description: Number of pages with warnings.
+runs:
+  using: node24
+  main: index.mjs
